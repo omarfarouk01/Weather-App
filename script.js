@@ -1,3 +1,4 @@
+let currentTemperatureCelsius = null;
 async function getWeather() {
 
     const city = document.getElementById("cityInput").value.trim();
@@ -40,6 +41,7 @@ const geoData = await geoResponse.json();
 const weatherData = await weatherResponse.json();
 
         const current = weatherData.current;
+        currentTemperatureCelsius = current.temperature_2m;
 
         // Display weather information
         document.getElementById("cityName").textContent =
@@ -98,4 +100,21 @@ function getWeatherIcon(code) {
     if (code <= 99) return "⛈️";
 
     return "🌤️";
+}
+function changeUnit(unit) {
+
+    if (currentTemperatureCelsius === null) {
+        return;
+    }
+
+    let temperature;
+
+    if (unit === "F") {
+        temperature = (currentTemperatureCelsius * 9/5) + 32;
+    } else {
+        temperature = currentTemperatureCelsius;
+    }
+
+    document.getElementById("temperature").textContent =
+        temperature.toFixed(1) + "°" + unit;
 }
