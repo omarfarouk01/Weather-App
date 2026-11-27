@@ -15,12 +15,16 @@ async function getWeather() {
             `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`
         );
 
-        const geoData = await geoResponse.json();
+        if (!geoResponse.ok) {
+    throw new Error("City search failed");
+}
 
-        if (!geoData.results) {
-            alert("City not found!");
-            return;
-        }
+const geoData = await geoResponse.json();
+
+        if (!geoData.results || geoData.results.length === 0) {
+    alert("City not found!");
+    return;
+}
 
         const location = geoData.results[0];
 
@@ -29,12 +33,17 @@ async function getWeather() {
             `https://api.open-meteo.com/v1/forecast?latitude=${location.latitude}&longitude=${location.longitude}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m`
         );
 
-        const weatherData = await weatherResponse.json();
+        if (!weatherResponse.ok) {
+    throw new Error("Weather data could not be retrieved");
+}
+
+const weatherData = await weatherResponse.json();
 
         const current = weatherData.current;
 
         // Display weather information
-        document.getElementById("cityName").textContent = location.name;
+        document.getElementById("cityName").textContent =
+    location.name + ", " + location.country;
 
         document.getElementById("temperature").textContent =
             current.temperature_2m + "°C";
