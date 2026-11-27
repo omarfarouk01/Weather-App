@@ -44,6 +44,14 @@ const weatherData = await weatherResponse.json();
         // Display weather information
         document.getElementById("cityName").textContent =
     location.name + ", " + location.country;
+        document.getElementById("countryFlag").textContent =
+    location.country_code
+        ? " " + String.fromCodePoint(
+            ...[...location.country_code.toUpperCase()].map(
+                char => 127397 + char.charCodeAt(0)
+            )
+        )
+        : "";
 
         document.getElementById("temperature").textContent =
             current.temperature_2m + "°C";
